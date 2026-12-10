@@ -1,2 +1,21 @@
-# honeycomb-teleportation
-honeycomb design proposal for teleportation 
+# The Honeycomb Array
+
+**A lattice geometry for parallel quantum teleportation — a design note by Ken Blum (December 9, 2026).**
+
+**Status: CONCEPT / DESIGN NOTE — not built, not tested.**
+
+Two matching mainframes, sender and receiver, each holding light in a **honeycomb (hexagonal) lattice** of independent channels. The information travels **in the wave** — the quantum state of each cell's light is re-created in the matching cell on the other side, across the whole array at once. One cell = one channel = one pixel.
+
+The design is a geometry variation on a published experiment — Lou, Wang, Jing, and colleagues, *Physical Review Letters* **137**, 080801 (2026), who demonstrated hundred-channel quantum teleportation on a 10×10 **square** grid. This note changes one thing: **square grid → honeycomb lattice** — denser packing (≈0.907 vs ≈0.785, about 15% more channels per area), cell walls as channel isolation, and honeycomb rigidity.
+
+![Honeycomb array diagram](honeycomb-array-diagram.svg)
+
+## Read the design note
+
+[honeycomb-teleportation-architecture-2026-12-09.md](honeycomb-teleportation-architecture-2026-12-09.md) — the full note: the idea in plain terms, the geometry, the architecture map, the prior art, and the honest limits stated at full strength (states, not objects; the original is consumed; nothing faster than light; entanglement must be pre-shared).
+
+## License
+
+MIT — see [LICENSE](LICENSE).
+
+*Designed by Ken Blum. Design note recorded December 9, 2026.*
