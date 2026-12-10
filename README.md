@@ -12,7 +12,7 @@ The design is a geometry variation on a published experiment — Lou, Wang, Jing
 
 ## Read the design note
 
-[honeycomb-teleportation-architecture-2026-12-09.md](honeycomb-teleportation-architecture-2026-12-09.md) — the full note: the idea in plain terms, the geometry, the architecture map, the prior art, and the honest limits stated at full strength (states, not objects; the original is consumed; nothing faster than light; entanglement must be pre-shared).
+[honeycomb-teleportation-architecture-2026-12-09.md](honeycomb-teleportation-architecture-2026-12-09.md) — the full note: the idea in plain terms, the geometry, the architecture map, the prior art, **the math behind it** (packing densities π/4 vs π/(2√3), the ≈15.5% channel gain, ring counts, the wall trade-off, the state math, the fidelity bar, and the power scaling), and the honest limits stated at full strength (states, not objects; the original is consumed; nothing faster than light; entanglement must be pre-shared).
 
 ## License
 

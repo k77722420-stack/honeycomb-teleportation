@@ -44,6 +44,69 @@ What that team demonstrated: quantum teleportation across **100 parallel optical
 
 **Ken's change is the lattice geometry only:** square grid → honeycomb lattice. The teleportation protocol, the entanglement source, the parallel all-optical correction, and the classical side channel are all as demonstrated in the paper. The claim of this note is narrow and is stated as such: the honeycomb packing is denser, self-isolating, and rigid, and those properties are worth testing in this architecture. No other novelty is claimed.
 
+## The math behind it
+
+### 1. The packing math — why the honeycomb fits more channels
+
+Each channel is a circle of radius *r* on the array. The **packing density** is how much of the plane the circles actually cover.
+
+**Square grid:** each circle sits in a square cell of side 2*r*.
+
+- Cell area = (2*r*)² = 4*r*²
+- Circle area = π*r*²
+- Density = π*r*² / 4*r*² = **π/4 ≈ 0.785**
+
+**Honeycomb (hexagonal):** each circle sits in a rhombus cell of side 2*r* with a 60° angle.
+
+- Cell area = (2*r*)² × sin(60°) = 4*r*² × (√3/2) = 2√3 *r*²
+- Density = π*r*² / (2√3 *r*²) = **π/(2√3) ≈ 0.907**
+
+(Hexagonal packing is the proven densest possible packing of equal circles in a plane — this is a theorem, not an estimate.)
+
+**The gain:** 0.907 / 0.785 ≈ **1.155 — about 15.5% more channels in the same area**, from geometry alone.
+
+**Worked example:** the demonstrated array fit 100 channels on a square grid. The same area in a honeycomb fits 100 × 1.155 ≈ **115 channels** at the same channel size — or the same 100 channels in about 13% less area.
+
+**Row geometry:** in the honeycomb, neighboring rows sit closer than the channel pitch *p*: row spacing = *p* × √3/2 ≈ 0.866*p*, with alternate rows offset by *p*/2. That closeness is exactly where the density gain comes from.
+
+**Ring counts:** a honeycomb built in rings around one center cell holds H(*n*) = 1 + 3*n*(*n*+1) cells after *n* rings: **1, 7, 19, 37, 61, 91, 127…** A 5-ring honeycomb holds 91 cells; a 6-ring holds 127. (Useful if the array is built as a hexagon rather than a rectangle.)
+
+### 2. The wall trade-off — what the walls cost
+
+A real cell has walls. If a channel's open radius is *a* and the wall adds *w* on each side, the pitch grows from 2*a* to 2(*a* + *w*), and the useful fraction of the array scales as:
+
+**(a / (a + w))²**
+
+Example: walls at 10% of the radius (*w* = 0.1*a*) give (1/1.1)² ≈ 0.83 — about 17% of the area goes to walls. Walls buy isolation; they cost area. The design question is the smallest *w* that keeps crosstalk low enough — see §4.
+
+### 3. The state math — what "the print" is, in numbers
+
+A single qubit's state is:
+
+**|ψ⟩ = α|0⟩ + β|1⟩, with |α|² + |β|² = 1**
+
+α and β are the print: continuous numbers that completely describe the state. One particle yields one measurement outcome, so the print cannot be read off a single copy — which is why teleportation *moves* the state instead of reading it. The sender's joint measurement returns just **2 classical bits** per qubit, and those 2 bits — together with the pre-shared entanglement — are all the receiver needs to rebuild the state exactly.
+
+For light (the demonstrated system), each channel's state is carried in the wave's two **quadratures** — its amplitude and its phase — the continuous version of the same print.
+
+### 4. The fidelity bar — the number this design has to beat
+
+Teleportation only counts as quantum if the rebuilt state matches the original better than any classical measure-and-send could. That bar is the **classical fidelity limit**. The demonstrated experiment reported an average fidelity of **F ≈ 0.60** against a classical limit of **≈ 0.52** for its setup — above the bar, so genuinely quantum.
+
+The honeycomb's open question, written as math:
+
+**F_honeycomb(N) > F_classical** must still hold at the honeycomb's higher density (≈ 1.155 × N channels in the same area).
+
+If crosstalk drags F down to the classical limit or below, the denser array gains channels and loses the very thing that makes it teleportation. That inequality is the first test any build of this design has to pass.
+
+### 5. The power scaling — no free lunch
+
+The demonstrated system was limited by laser power — about 1 W across 100 channels, roughly 10 mW per channel. Holding per-channel power constant, total power scales linearly with channel count:
+
+**P_total ≈ N × P_channel**
+
+A 1,000-channel honeycomb at the same per-channel power needs ≈ 10 W. The density from geometry is free; the power is not.
+
 ## Honest limits — stated at full strength
 
 - **This moves quantum STATES, not objects.** What arrives at the receiver is the state of the light — the complete pattern of its condition. No matter, no physical light, and no object of any kind is transported.
